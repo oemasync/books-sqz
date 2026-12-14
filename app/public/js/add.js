@@ -52,7 +52,7 @@ $(document).ready(function () {
         }
         break;
 
-      case 'genre':
+      case 'genre': {
         const validGenres = [
           'Fiction',
           'Non-Fiction',
@@ -70,14 +70,16 @@ $(document).ready(function () {
           isValid = false;
         }
         break;
+      }
 
-      case 'pages':
+      case 'pages': {
         const pages = parseInt(value);
         if (isNaN(pages) || pages < 1 || pages > 10000) {
           errorMessage = 'Pages must be a number between 1 and 10,000';
           isValid = false;
         }
         break;
+      }
       }
     }
 
@@ -143,21 +145,23 @@ $(document).ready(function () {
   }
 
   /**
-   * Sets loading state
-   * @param {boolean} isLoading - Whether to show loading state
+   * Shows the loading state while a book is being added
    */
-  function setLoadingState(isLoading) {
-    if (isLoading) {
-      $loading.show();
-      $submitBtn
-        .prop('disabled', true)
-        .html('<span class="fa fa-spinner fa-spin"></span> Adding Book...');
-    } else {
-      $loading.hide();
-      $submitBtn
-        .prop('disabled', false)
-        .html('<span class="fa fa-plus"></span> Add Book to Library');
-    }
+  function showLoadingState() {
+    $loading.show();
+    $submitBtn
+      .prop('disabled', true)
+      .html('<span class="fa fa-spinner fa-spin"></span> Adding Book...');
+  }
+
+  /**
+   * Hides the loading state once the request has settled
+   */
+  function hideLoadingState() {
+    $loading.hide();
+    $submitBtn
+      .prop('disabled', false)
+      .html('<span class="fa fa-plus"></span> Add Book to Library');
   }
 
   /**
@@ -165,7 +169,7 @@ $(document).ready(function () {
    * @param {Object} bookData - Book data to submit
    */
   function submitBook(bookData) {
-    setLoadingState(true);
+    showLoadingState();
 
     $.ajax({
       url: '/api/books',
@@ -209,7 +213,7 @@ $(document).ready(function () {
         showError(errorMessage);
       })
       .always(function () {
-        setLoadingState(false);
+        hideLoadingState();
       });
   }
 
