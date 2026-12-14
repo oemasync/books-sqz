@@ -69,8 +69,8 @@ describe('GitRoll fixes: switch case blocks and loading state (add.js)', () => {
   const addJs = read('app/public/js/add.js');
 
   it('scopes lexical declarations inside case blocks', () => {
-    expect(addJs).toContain("case 'genre': {");
-    expect(addJs).toContain("case 'pages': {");
+    expect(addJs).toContain('case \'genre\': {');
+    expect(addJs).toContain('case \'pages\': {');
   });
 
   it('does not branch on an isLoading flag to pick an action', () => {
@@ -96,7 +96,7 @@ describe('GitRoll fixes: CORS boolean literals (server.js)', () => {
 
   it('derives the CORS origin from the production check', () => {
     expect(serverJs).toContain(
-      "const isProduction = process.env.NODE_ENV === 'production';",
+      'const isProduction = process.env.NODE_ENV === \'production\';',
     );
     expect(serverJs).toContain('origin: !isProduction');
   });
