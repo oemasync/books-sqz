@@ -76,7 +76,8 @@
         <hr class="my-4" />
 
         <nav role="navigation" aria-label="Main navigation">
-          <div class="btn-group" role="group" aria-label="Library navigation">
+          <fieldset class="btn-group">
+            <legend class="sr-only">Library navigation</legend>
             <a
               href="/"
               class="btn btn-primary btn-lg"
@@ -114,7 +115,7 @@
               <span class="fa fa-bookmark" aria-hidden="true"></span> Short
               Books
             </a>
-          </div>
+          </fieldset>
         </nav>
       </header>
 
@@ -138,14 +139,13 @@
                   <span class="fa fa-spinner fa-spin" aria-hidden="true"></span>
                   <span class="ml-2">Loading books...</span>
                 </div>
-                <div
+                <section
                   id="well-section"
-                  role="region"
                   aria-label="Book list"
                   style="display: none"
                 >
                   <!-- Book content will be dynamically loaded here -->
-                </div>
+                </section>
                 <div
                   id="error-section"
                   class="alert alert-danger"
