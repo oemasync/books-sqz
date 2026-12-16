@@ -55,9 +55,11 @@ const limiter = rateLimit({
 app.use('/api/', limiter);
 
 // CORS configuration
+// Production disables CORS (origin: false); other environments reflect the request origin (true)
+const isProduction = process.env.NODE_ENV === 'production';
 app.use(
   cors({
-    origin: process.env.NODE_ENV === 'production' ? false : true,
+    origin: !isProduction,
     credentials: true,
   }),
 );
